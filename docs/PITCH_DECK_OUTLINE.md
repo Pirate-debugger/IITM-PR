@@ -28,7 +28,7 @@
 
 ---
 
-## Slide 4 — Road Users, Corridor & Design Ethos
+### Slide 4 — Road Users, Corridor & Design Ethos
 * **Users:** Two-wheeler riders, highway commuters, rural victims, Good Samaritans (`108 / 112`), 108 dispatchers, receiving ER teams.
 * **Simulated PoC Corridor:** NH-16 Bhubaneswar–Cuttack–Khordha (9 illustrative facilities: 3 full trauma centers, 2 district hospitals, 4 basic local clinics).
 * **Calm 3-Second UX:** Flat white surfaces, `>= 48px` tap targets, WCAG AA/AAA focus and contrast, zero login wall, zero emojis.

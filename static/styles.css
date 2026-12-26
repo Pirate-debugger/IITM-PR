@@ -93,16 +93,16 @@ body {
 
 /* Unmistakable Keyboard Focus (NHS / GOV.UK style) */
 :focus-visible {
-  outline: 3px solid var(--focus-ink);
-  outline-offset: 0;
+  outline: 2px solid var(--focus-ink);
+  outline-offset: 1px;
   background-color: var(--focus-fill);
   color: var(--focus-ink);
   box-shadow: none;
 }
 
 .btn-primary:focus-visible {
-  outline: 3px solid var(--focus-ink);
-  outline-offset: 2px;
+  outline: 2px solid var(--focus-ink);
+  outline-offset: 1px;
   background-color: var(--focus-fill);
   color: var(--focus-ink);
 }

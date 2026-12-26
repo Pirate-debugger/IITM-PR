@@ -556,7 +556,13 @@ function renderMatchView() {
 
   const feedback = $("dispatchFeedback");
   const goErBtn = $("goToErBtn");
-  if (inc.dispatch) {
+  if (inc.status === "ER_READY" && inc.ack) {
+    const ackTime = new Date(inc.ack.acknowledged_at_iso).toLocaleTimeString();
+    feedback.textContent = `ER ready confirmed at ${ackTime} (${inc.ack.completed_count} of ${inc.ack.total_items} items checked).${inc.dispatch ? ` Unit ${inc.dispatch.ambulance_id} (simulated).` : ""}`;
+    feedback.classList.remove("hidden");
+    goErBtn.classList.remove("hidden");
+    $("sendAlertBtn").textContent = "Resend Pre-Arrival Alert";
+  } else if (inc.dispatch) {
     feedback.textContent = `Alert sent (${inc.dispatch.ambulance_id}, simulated). ${inc.dispatch.bed_reserved_note}.`;
     feedback.classList.remove("hidden");
     goErBtn.classList.remove("hidden");
@@ -954,7 +960,8 @@ function renderErView() {
   $("erEtaValue").textContent = `${b.estimated_simulated_min.toFixed(1)} min`;
   $("erVictimsValue").textContent = `${b.victim_count} (${b.unconscious_count} unconscious)`;
   $("erCrashContext").textContent = `${CRASH_LABELS[inc.report.crash_type] || inc.report.crash_type}, ${inc.report.lighting}, ${inc.report.weather}`;
-  $("erLocationValue").textContent = `${inc.report.lat.toFixed(4)}, ${inc.report.lon.toFixed(4)}`;
+  const locNote = inc.report.location_note ? ` — ${inc.report.location_note}` : " — NH-16 corridor (simulated)";
+  $("erLocationValue").textContent = `${inc.report.lat.toFixed(4)}, ${inc.report.lon.toFixed(4)}${locNote}`;
 
   renderWarningStrip($("erHazardsNotice"), b.hazards, "Scene and injury hazards");
 
