@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ReadyBay — Pre-Arrival Trauma Care. Offline-first crash triage support, trauma-capable hospital matching, SMS backup, and ER readiness." />
+  <title>ReadyBay — Pre-Arrival Trauma Care</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Slim Civic-Health Top Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#step-report" class="brand" id="brandHomeLink" aria-label="ReadyBay home">
+        <svg class="brand-mark" viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 3l9 3.5V13c0 6-3.8 10.6-9 12-5.2-1.4-9-6-9-12V6.5L14 3z" />
+          <path d="M14 9.5v9M9.5 14h9" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">ReadyBay</span>
+          <span class="brand-tagline">Pre-Arrival Trauma Care</span>
+        </span>
+      </a>
+
+      <div class="header-right">
+        <span class="demo-pill" title="Not live 108 or hospital bed data">Demo mode · Simulated hospitals</span>
+        <button type="button" class="btn-text-quiet" id="resetBtn">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3-Step Horizontal Progress Navigation -->
+  <nav class="step-nav" aria-label="Workflow steps">
+    <div class="step-nav-inner">
+      <button type="button" class="step-tab active" data-step="report" id="tabReport" aria-current="step">
+        <span class="step-index" id="stepIndexReport">1</span>
+        <span class="step-label">Report</span>
+      </button>
+      <button type="button" class="step-tab" data-step="match" id="tabMatch">
+        <span class="step-index" id="stepIndexMatch">2</span>
+        <span class="step-label">Match</span>
+      </button>
+      <button type="button" class="step-tab" data-step="er" id="tabEr">
+        <span class="step-index" id="stepIndexEr">3</span>
+        <span class="step-label">ER Ready</span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main-content" class="page-wrap">
+    <div id="liveAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="statusNotice" class="status-notice hidden" role="status" aria-live="polite"></div>
+
+    <!-- ================================================================= -->
+    <!-- STEP 1: REPORT A CRASH (BYSTANDER VIEW)                           -->
+    <!-- ================================================================= -->
+    <section id="step-report" class="step-panel active" aria-labelledby="reportHeading">
+      <div class="intro-row">
+        <div>
+          <h1 id="reportHeading">Get the right trauma hospital ready faster</h1>
+          <p class="lead" id="reportLead">Report injuries, match a ready hospital, and alert the ER before arrival.</p>
+        </div>
+        <div class="lang-switch" role="group" aria-label="First-aid and heading language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिंदी</button>
+          <button type="button" class="lang-btn" data-lang="or" aria-pressed="false">ଓଡ଼ିଆ</button>
+        </div>
+      </div>
+
+      <!-- Calm Emergency Call Strip -->
+      <div class="emergency-strip" role="region" aria-label="Emergency phone numbers">
+        <svg class="icon-inline" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.12.9.33 1.77.62 2.61a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.47-1.19a2 2 0 012.11-.45c.84.29 1.71.5 2.61.62A2 2 0 0122 16.92z" />
+        </svg>
+        <p class="emergency-text">
+          Real emergency right now? Call
+          <a href="tel:108" class="tel-link">108</a> or
+          <a href="tel:112" class="tel-link">112</a> first.
+        </p>
+      </div>
+
+      <!-- Never-Blank Example Scenarios Bar -->
+      <div class="example-bar" role="region" aria-label="Example crash scenarios">
+        <span class="example-label">Try an example:</span>
+        <div class="example-chips" id="presetChips"></div>
+      </div>
+
+      <!-- Flat Single Surface Form with Hairline-Separated Groups -->
+      <form id="crashForm" class="surface form-surface" novalidate>
+        <!-- Group A: What happened -->
+        <div class="form-group" role="group" aria-labelledby="groupWhatHappened">
+          <h2 class="group-title" id="groupWhatHappened">What happened</h2>
+
+          <div class="radio-card-grid" role="radiogroup" aria-label="Vehicle or crash type">
+            <label class="radio-card">
+              <input type="radio" name="crash_type" value="two_wheeler" checked />
+              <svg class="icon-card" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="6.5" cy="17" r="3" />
+                <circle cx="17.5" cy="17" r="3" />
+                <path d="M6.5 17l3.5-6h4l3.5 6M10 11l-1-4H7" />
+              </svg>
+              <span>Two-wheeler</span>
+            </label>
+
+            <label class="radio-card">
+              <input type="radio" name="crash_type" value="four_wheeler" />
+              <svg class="icon-card" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 16V12l2-5h10l2 5v4" />
+                <path d="M3 16h18v3H3z" />
+                <circle cx="7" cy="19" r="1.5" />
+                <circle cx="17" cy="19" r="1.5" />
+              </svg>
+              <span>Car / Four-wheeler</span>
+            </label>
+
+            <label class="radio-card">
+              <input type="radio" name="crash_type" value="pedestrian" />
+              <svg class="icon-card" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="5" r="2" />
+                <path d="M12 7v6l-3 5M12 13l3 5M9 10l3 1 3-1" />
+              </svg>
+              <span>Pedestrian</span>
+            </label>
+
+            <label class="radio-card">
+              <input type="radio" name="crash_type" value="commercial" />
+              <svg class="icon-card" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="6" width="13" height="10" rx="1" />
+                <path d="M15 9h4l3 4v3h-7" />
+                <circle cx="6.5" cy="17.5" r="1.8" />
+                <circle cx="18.5" cy="17.5" r="1.8" />
+              </svg>
+              <span>Bus / Truck</span>
+            </label>
+          </div>
+
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="speedBand">Speed estimate</label>
+              <select id="speedBand" name="estimated_speed_band">
+                <option value="low">Low (under 30 km/h)</option>
+                <option value="medium">Medium (30 to 60 km/h)</option>
+                <option value="high" selected>High (over 60 km/h)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="protectiveGear">Protective gear (helmet or seatbelt)</label>
+              <select id="protectiveGear" name="protective_gear_worn">
+                <option value="unknown" selected>Unknown</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Group B: Injuries -->
+        <div class="form-group" role="group" aria-labelledby="groupInjuries">
+          <h2 class="group-title" id="groupInjuries">Injuries</h2>
+
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="victimCount">People injured</label>
+              <input type="number" id="victimCount" name="victim_count" min="1" max="99" value="1" class="tabular" required />
+            </div>
+            <div class="field">
+              <label for="unconsciousCount">Unconscious count</label>
+              <input type="number" id="unconsciousCount" name="unconscious_count" min="0" max="99" value="1" class="tabular" required />
+            </div>
+          </div>
+
+          <div class="check-stack">
+            <label class="check-row">
+              <input type="checkbox" id="severeBleeding" name="severe_bleeding" checked />
+              <span>Heavy bleeding</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="entrapment" name="entrapment" />
+              <span>Trapped inside vehicle</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="headOrSpineRisk" name="head_or_spine_risk" checked />
+              <span>Head, neck, or spine injury risk</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Group C: Road and conditions -->
+        <div class="form-group" role="group" aria-labelledby="groupRoadConditions">
+          <h2 class="group-title" id="groupRoadConditions">Road and conditions</h2>
+
+          <div class="field">
+            <span class="field-label-text" id="roadLabel">Road type</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="roadLabel">
+              <label class="seg-option">
+                <input type="radio" name="road_type" value="highway" checked />
+                <span>Highway</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="road_type" value="rural" />
+                <span>Rural road</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="road_type" value="urban" />
+                <span>City road</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-grid-2">
+            <div class="field">
+              <span class="field-label-text" id="lightLabel">Lighting</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="lightLabel">
+                <label class="seg-option">
+                  <input type="radio" name="lighting" value="day" checked />
+                  <span>Daylight</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="lighting" value="night" />
+                  <span>Night</span>
+                </label>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label-text" id="weatherLabel">Weather</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="weatherLabel">
+                <label class="seg-option">
+                  <input type="radio" name="weather" value="clear" checked />
+                  <span>Clear</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="weather" value="rain" />
+                  <span>Rain</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="weather" value="fog" />
+                  <span>Fog</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <details class="sub-disclosure">
+            <summary>Adjust GPS coordinates</summary>
+            <div class="disclosure-body">
+              <p class="hint">Corridor example area: latitude 20.15 to 20.50, longitude 85.60 to 85.92 (NH-16 Bhubaneswar–Cuttack–Khordha).</p>
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="latInput">Latitude</label>
+                  <input type="number" id="latInput" name="lat" step="0.0001" min="-90" max="90" value="20.2420" class="tabular" required />
+                </div>
+                <div class="field">
+                  <label for="lonInput">Longitude</label>
+                  <input type="number" id="lonInput" name="lon" step="0.0001" min="-180" max="180" value="85.7455" class="tabular" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="locationNote">Landmark or mile marker (optional)</label>
+                <input type="text" id="locationNote" name="location_note" maxlength="240" placeholder="Example: near Tamando flyover approach" />
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div id="formError" class="inline-alert critical hidden" role="alert"></div>
+
+        <div class="form-submit-row">
+          <button type="submit" class="btn-primary btn-block" id="submitReportBtn">
+            Find Ready Hospital
+          </button>
+          <p class="hint center-hint">Triage-support guidance only. Clinicians and 108 dispatchers make final medical decisions.</p>
+        </div>
+      </form>
+
+      <!-- Bystander First-Aid Card (Shown calmly after submit) -->
+      <article id="firstAidCard" class="surface first-aid-panel hidden" aria-labelledby="firstAidHeading"></article>
+
+      <!-- Closed Disclosure: Offline SMS Backup Code -->
+      <details class="disclosure-card" id="smsBackupDrawer">
+        <summary>No internet? Show SMS backup code</summary>
+        <div class="disclosure-body">
+          <p class="body-muted">If mobile data fails on a rural road, ReadyBay packs this report into one short text message under 160 characters with an error-check code.</p>
+          <div class="sms-code-row">
+            <code class="sms-code" id="smsPreviewCode">RB1|...</code>
+          </div>
+          <div class="sms-meta-row">
+            <span class="meta-text tabular" id="smsCharCount">0 / 160 characters</span>
+            <button type="button" class="btn-outline btn-sm" id="copySmsBtn">Copy SMS code</button>
+          </div>
+          <p class="hint" id="smsPlainLegend">Contains protocol version (RB1), GPS location, severity code, injured and unconscious counts, red-flag checks, vehicle type, road, lighting, weather, speed, gear, and a 2-character error check.</p>
+
+          <hr class="hairline" />
+
+          <div class="field">
+            <label for="smsGatewayInput">Test incoming SMS</label>
+            <textarea id="smsGatewayInput" rows="2" maxlength="200" placeholder="Paste an RB1 backup code here to test decoding"></textarea>
+          </div>
+          <div class="action-pair">
+            <button type="button" class="btn-outline" id="decodeSmsBtn">Decode &amp; Match Hospital</button>
+            <button type="button" class="btn-text-quiet" id="loadCurrentSmsBtn">Use code above</button>
+            <button type="button" class="btn-text-quiet" id="corruptSmsBtn">Test bad checksum</button>
+          </div>
+          <div id="smsDecodeResult" class="inline-alert hidden" role="status" aria-live="polite"></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- STEP 2: MATCH READY HOSPITAL (108 DISPATCHER VIEW)                -->
+    <!-- ================================================================= -->
+    <section id="step-match" class="step-panel" aria-labelledby="matchHeading">
+      <div id="matchEmptyState" class="surface empty-panel">
+        <h2 id="matchHeading">No crash report yet</h2>
+        <p class="body-muted">Choose an example or report injuries on Step 1 to see a capability-matched hospital recommendation.</p>
+        <button type="button" class="btn-outline" data-goto="report">Go to Step 1: Report</button>
+      </div>
+
+      <div id="matchContent" class="hidden stack-space">
+        <!-- Hero Verdict Card -->
+        <article id="verdictCard" class="surface verdict-card" aria-live="polite">
+          <div class="verdict-top">
+            <span id="verdictBadge" class="status-badge">Critical</span>
+            <select id="matchIncidentSelect" class="incident-picker" aria-label="Select reported incident"></select>
+          </div>
+          <h1 class="verdict-title" id="verdictHeadline">Send to ready trauma center</h1>
+          <p class="verdict-summary" id="verdictTradeoff"></p>
+        </article>
+
+        <!-- Conditional Honest Warning Banner (Night / Rain / Fog / Rural) -->
+        <div id="conditionWarningBox" class="warning-strip hidden" role="region" aria-label="Field condition warnings"></div>
+
+        <!-- 2-Column Desktop Split: Recommended Card + Interactive Map -->
+        <div class="match-split">
+          <!-- Left: Recommended Hospital Card -->
+          <article class="surface hospital-card" aria-labelledby="recHospitalName">
+            <p class="eyebrow" id="recTierLabel">Full trauma center</p>
+            <h2 id="recHospitalName">Recommended hospital</h2>
+            <p class="hospital-meta tabular" id="recEtaMeta"></p>
+
+            <ul class="cap-list" id="recCapList" aria-label="Hospital trauma capabilities"></ul>
+
+            <div class="card-cta-block">
+              <button type="button" class="btn-primary btn-block" id="sendAlertBtn">
+                Send Pre-Arrival Alert
+              </button>
+              <p class="hint">Non-diagnostic logistics recommendation — dispatch and medical crew decide.</p>
+            </div>
+
+            <div id="dispatchFeedback" class="inline-alert moderate hidden" role="status" aria-live="polite"></div>
+            <button type="button" class="btn-outline btn-block hidden" id="goToErBtn">
+              Open Step 3: ER Ready
+            </button>
+          </article>
+
+          <!-- Right: Interactive Map with Automatic Offline SVG Fallback -->
+          <div class="surface map-card">
+            <div class="map-header-row">
+              <span class="map-caption" id="mapCaption">NH-16 corridor map</span>
+              <button type="button" class="btn-text-quiet" id="toggleMapBtn">Use offline map</button>
+            </div>
+            <div class="map-frame">
+              <div id="leafletMap" class="map-area"></div>
+              <div id="svgMap" class="map-area svg-map-area hidden" role="img" aria-label="Offline schematic map of the NH-16 corridor showing crash pin, recommended hospital, and skipped closer clinic"></div>
+            </div>
+            <div class="map-legend" aria-label="Map key">
+              <span class="legend-item"><span class="key-dot key-crash"></span>Crash</span>
+              <span class="legend-item"><span class="key-line key-rec"></span>Recommended</span>
+              <span class="legend-item"><span class="key-line key-skip"></span>Skipped closer</span>
+              <span class="legend-item"><span class="key-dot key-trauma"></span>Trauma center</span>
+              <span class="legend-item"><span class="key-dot key-district"></span>District</span>
+              <span class="legend-item"><span class="key-dot key-clinic"></span>Local clinic</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Closed Disclosure 1: Score Reasons -->
+        <details class="disclosure-card">
+          <summary>See score reasons</summary>
+          <div class="disclosure-body">
+            <h3 class="sub-heading">Why this severity level was suggested</h3>
+            <ul class="plain-list tabular" id="scoreReasonsList"></ul>
+            <hr class="hairline" />
+            <h3 class="sub-heading">How the hospital match was calculated</h3>
+            <p class="body-muted tabular" id="matcherBreakdownText"></p>
+            <p class="hint" id="etaMethodHint"></p>
+          </div>
+        </details>
+
+        <!-- Closed Disclosure 2: Compare All 9 Hospitals -->
+        <details class="disclosure-card">
+          <summary>Compare all 9 hospitals</summary>
+          <div class="disclosure-body">
+            <p class="hint">All capacities and drive times are simulated demo figures.</p>
+            <div class="table-scroll">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Rank</th>
+                    <th scope="col">Hospital</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Simulated drive</th>
+                    <th scope="col">Missing</th>
+                    <th scope="col">Score</th>
+                  </tr>
+                </thead>
+                <tbody id="allHospitalsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- STEP 3: ER PRE-ARRIVAL READINESS (HOSPITAL TEAM VIEW)             -->
+    <!-- ================================================================= -->
+    <section id="step-er" class="step-panel" aria-labelledby="erHeading">
+      <div id="erEmptyState" class="surface empty-panel">
+        <h2 id="erHeading">No incoming alert yet</h2>
+        <p class="body-muted">Pick an example on Step 1 to simulate a crash report, match a hospital, and send a pre-arrival ER alert.</p>
+        <button type="button" class="btn-outline" data-goto="report">Go to Step 1: Report</button>
+      </div>
+
+      <div id="erContent" class="hidden stack-space">
+        <!-- Incoming Alert / Printable Handoff Sheet -->
+        <article class="surface handoff-sheet" id="handoffSheet">
+          <div class="print-header">
+            <strong>ReadyBay — Pre-Arrival Trauma Care (DEMO DATA)</strong>
+            <span>Simulated corridor exercise — not live patient or hospital records</span>
+          </div>
+
+          <div class="handoff-top">
+            <div>
+              <div class="handoff-badges">
+                <span class="status-badge" id="erStatusBadge">Waiting for dispatch</span>
+                <span class="status-badge" id="erSeverityBadge">Critical</span>
+              </div>
+              <h1 class="er-title" id="erHospitalHeading">Receiving hospital</h1>
+              <p class="hospital-meta tabular" id="erIncidentMeta"></p>
+            </div>
+            <div class="er-queue-select-wrap no-print">
+              <label for="erIncidentSelect" class="field-label-text">Incoming alert</label>
+              <select id="erIncidentSelect" class="incident-picker"></select>
+            </div>
+          </div>
+
+          <div class="facts-grid tabular">
+            <div class="fact-item">
+              <span class="fact-label">Simulated ETA</span>
+              <span class="fact-value" id="erEtaValue">—</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">People injured</span>
+              <span class="fact-value" id="erVictimsValue">—</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Crash context</span>
+              <span class="fact-value" id="erCrashContext">—</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Location</span>
+              <span class="fact-value" id="erLocationValue">—</span>
+            </div>
+          </div>
+
+          <div id="erHazardsNotice" class="warning-strip compact-warning hidden"></div>
+
+          <hr class="hairline" />
+
+          <h2 class="section-sub">ER preparation checklist</h2>
+          <p class="hint no-print" id="erChecklistCount">0 of 0 items ready</p>
+          <div class="check-stack" id="erChecklistRows"></div>
+
+          <div class="er-actions no-print">
+            <button type="button" class="btn-primary" id="confirmErBtn">Confirm ER Ready</button>
+            <button type="button" class="btn-outline" id="printSheetBtn">Print Handoff Sheet</button>
+          </div>
+          <p class="confirm-note hidden" id="erConfirmNote" aria-live="polite"></p>
+        </article>
+
+        <!-- Quiet Horizontal Divider + Modeled Simulation Summary -->
+        <hr class="section-divider no-print" />
+        <section class="surface sim-summary no-print" aria-labelledby="simHeading">
+          <div class="sim-header">
+            <h2 id="simHeading">Nearest clinic vs. ReadyBay (100 simulated crashes)</h2>
+            <span class="demo-pill">Modeled simulation</span>
+          </div>
+          <p class="hint">Modeled simulation (seed=42) — not clinical trial or live EMS data. Effective care time adds an illustrative 25-minute referral handover when a facility lacks required trauma capability.</p>
+          <div class="table-scroll">
+            <table class="clean-table tabular">
+              <thead>
+                <tr>
+                  <th scope="col">Measure (100 NH-16 scenarios)</th>
+                  <th scope="col">Nearest basic</th>
+                  <th scope="col">ReadyBay</th>
+                </tr>
+              </thead>
+              <tbody id="benchmarkTableBody">
+                <tr><td colspan="3" class="hint">Loading simulation summary...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint" id="simFootnote"></p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="footer-inner">
+      <p><strong>ReadyBay</strong> · Pre-Arrival Trauma Care · Theme: Emergency Care that Saves Crash Victims</p>
+      <p>Demo mode uses simulated NH-16 corridor hospitals. Evidence baseline: India crash severity reached 36.3 deaths per 100 accidents in 2024 (up from 21.6 in 2005).</p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

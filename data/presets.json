@@ -1,0 +1,94 @@
+[
+  {
+    "id": "preset_tw_day",
+    "title": "NH-16 two-wheeler collision (clear day)",
+    "short_label": "NH-16 crash",
+    "expected_tier": "CRITICAL",
+    "corridor_hint": "High-speed two-wheeler near basic clinic",
+    "payload": {
+      "lat": 20.2420,
+      "lon": 85.7455,
+      "crash_type": "two_wheeler",
+      "road_type": "highway",
+      "lighting": "day",
+      "weather": "clear",
+      "victim_count": 1,
+      "unconscious_count": 1,
+      "severe_bleeding": true,
+      "entrapment": false,
+      "head_or_spine_risk": true,
+      "estimated_speed_band": "high",
+      "protective_gear_worn": "unknown",
+      "location_note": "NH-16 near Tamando flyover approach (simulated)"
+    }
+  },
+  {
+    "id": "preset_rural_night_rain",
+    "title": "Rural feeder crash (night and heavy rain)",
+    "short_label": "Night + rain rural",
+    "expected_tier": "CRITICAL",
+    "corridor_hint": "Weak signal stretch with entrapment risk",
+    "payload": {
+      "lat": 20.2625,
+      "lon": 85.6790,
+      "crash_type": "two_wheeler",
+      "road_type": "rural",
+      "lighting": "night",
+      "weather": "rain",
+      "victim_count": 2,
+      "unconscious_count": 1,
+      "severe_bleeding": true,
+      "entrapment": true,
+      "head_or_spine_risk": true,
+      "estimated_speed_band": "medium",
+      "protective_gear_worn": "no",
+      "location_note": "Unlit rural link toward Mendhasal CHC — weak 2G (simulated)"
+    }
+  },
+  {
+    "id": "preset_highway_multi",
+    "title": "Highway rear-end crash (four occupants)",
+    "short_label": "Multi-victim",
+    "expected_tier": "CRITICAL",
+    "corridor_hint": "4 injured occupants needing blood bank",
+    "payload": {
+      "lat": 20.3210,
+      "lon": 85.8535,
+      "crash_type": "four_wheeler",
+      "road_type": "highway",
+      "lighting": "day",
+      "weather": "clear",
+      "victim_count": 4,
+      "unconscious_count": 1,
+      "severe_bleeding": true,
+      "entrapment": false,
+      "head_or_spine_risk": true,
+      "estimated_speed_band": "high",
+      "protective_gear_worn": "unknown",
+      "location_note": "NH-16 Hanspal lane rear-end collision, 4 occupants (simulated)"
+    }
+  },
+  {
+    "id": "preset_minor_skid",
+    "title": "Minor city junction skid (moderate)",
+    "short_label": "Minor skid",
+    "expected_tier": "MODERATE",
+    "corridor_hint": "Keeps full trauma ICU beds available",
+    "payload": {
+      "lat": 20.1920,
+      "lon": 85.6310,
+      "crash_type": "two_wheeler",
+      "road_type": "urban",
+      "lighting": "day",
+      "weather": "clear",
+      "victim_count": 1,
+      "unconscious_count": 0,
+      "severe_bleeding": false,
+      "entrapment": false,
+      "head_or_spine_risk": false,
+      "estimated_speed_band": "low",
+      "protective_gear_worn": "yes",
+      "location_note": "Low-speed junction skid, rider conscious and alert (simulated)"
+    }
+  }
+]
